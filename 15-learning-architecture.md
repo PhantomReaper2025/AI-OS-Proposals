@@ -85,7 +85,7 @@ The first three rows join doc 06's scoreboard as its learning-curve row; the res
 | Metric | Method | Target |
 | --- | --- | --- |
 | Learning curve — success | Frozen 30-task set, judge-scored, days 1 / 30 / 90 | Success rate improves ≥ 20 points by day 90 over day 1 |
-| Learning curve — cost & speed | Same runs; median wall-clock and model spend per passed task (model time separated per doc 06 rules) | ≥ 30% lower cost per passed task by day 90; no wall-clock regression |
+| Learning curve — usage & speed | Same runs; median wall-clock and model usage per passed task (model time separated per doc 06 rules) | ≥ 30% lower usage per passed task by day 90; no wall-clock regression |
 | Learning curve — autonomy | Human interventions (corrections, approvals, rescues) per task on the same set | ≥ 50% fewer interventions by day 90 |
 | Promotion quality | Sample of promoted lessons re-judged monthly | ≥ 95% still pass; wrong-lesson rate < 5% |
 | Correction latency | User corrects a lesson → behaviour verified changed | Next invocation of the affected skill; 100% honoured |

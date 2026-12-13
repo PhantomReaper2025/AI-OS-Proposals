@@ -2,7 +2,7 @@
 
 Second external review, relayed by Phantom on 2026-12-13 after the vision correction (doc 00) landed. ChatGPT states it read all 15 files in the repo, including the corrected vision, all 12 technical proposals, the first external review and its amendments, and the README. This is a *revised* assessment — it explicitly retracts its own quicker first pass.
 
-Filed verbatim below (source-chip artifacts from the chat UI removed; wording unchanged), followed by Friday's reconciliation.
+Filed verbatim below (source-chip artifacts from the chat UI removed; money mentions redacted 2026-12-13 at Phantom's instruction — money is his, not the repo's), followed by Friday's reconciliation.
 
 ---
 
@@ -108,7 +108,7 @@ Document 12 recommends a capped research experiment, not immediately building an
 
 The initial experiment uses Linux, KVM, copy-on-write storage, multiple agents and an independent judge.
 
-It also acknowledges the hardware constraint, model costs and the possibility that the project should be stopped.
+It also acknowledges the hardware constraint, resource limits and the possibility that the project should be stopped.
 
 ### My revised verdict
 

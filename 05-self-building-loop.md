@@ -29,9 +29,9 @@ The judge is a separate system, not a feature of the builder. It runs on the hos
 
 Improvement claims are meaningless against moving targets, so the loop maintains a frozen set of roughly twenty representative tasks — boot, fork and discard state, typed query against the object graph, build a component, recover from an induced fault — changed only by human decision, never by agents. Every candidate is measured against mainline on this set, plus the intent's acceptance tests. A held-out variant set (same tasks, different parameters and data) runs periodically: a builder that learned the benchmark instead of the system shows up as a gap between the two sets.
 
-### Cost accounting and spending caps
+### Resource accounting and usage caps
 
-Every change carries a ledger entry: tokens per agent, wall time, judge compute, model spend, forks attempted. Budgets are enforced at three levels — per node, per intent, per day — with hard stops, not warnings. A node that exhausts its budget stops and reports; it does not borrow from a sibling. The supervisor's daily view is a cost ledger beside the timeline — attempted, shipped, cost per shipped change — so "the swarm is expensive" is a number, not a feeling. A default ceiling per intent applies even autonomously; exceeding it needs re-approval.
+Every change carries a ledger entry: tokens per agent, wall time, judge compute, model usage, forks attempted. Envelopes are enforced at three levels — per node, per intent, per day — with hard stops, not warnings. A node that exhausts its budget stops and reports; it does not borrow from a sibling. The supervisor's daily view is a usage ledger beside the timeline — attempted, shipped, usage per shipped change — so "the swarm is heavy" is a number, not a feeling. A default ceiling per intent applies even autonomously; exceeding it needs re-approval.
 
 ### Anti-gaming rules
 
@@ -75,8 +75,8 @@ The builder — jcode today — is a pinned, versioned component, recorded in th
 
 ## Risks
 
-- **Runaway swarms.** Decomposition can recurse — workers spawning workers, forks multiplying. Mitigated by the coordinator's concurrency cap, per-node budgets, and a global in-flight fork limit enforced by the host, not by the coordinator's good judgment.
-- **Cost explosions.** Parallel attempts multiply spend linearly with forks. Mitigated by hard budget stops and an early-exit rule: once a fork passes all gates with margin, remaining forks for that intent are cancelled rather than run to completion for completeness' sake.
+- **Runaway swarms.** Decomposition can recurse — workers spawning workers, forks multiplying. Mitigated by the coordinator's concurrency cap, per-node envelopes, and a global in-flight fork limit enforced by the host, not by the coordinator's good judgment.
+- **Usage explosions.** Parallel attempts multiply usage linearly with forks. Mitigated by hard envelope stops and an early-exit rule: once a fork passes all gates with margin, remaining forks for that intent are cancelled rather than run to completion for completeness' sake.
 - **Plausible-but-wrong changes.** The most dangerous failure: code that passes tests, reads well to the reviewer, and is subtly wrong in a case nobody tested. Held-out tests, the append-only regression suite, and provenance-based bisection reduce it — never eliminate it. It is the honest reason human approval remains in the loop.
 - **Judge rot.** If the suites stop representing reality, the loop optimizes a fiction with great confidence. Mitigated by human ownership of the scoreboard and periodic held-out re-baselining.
 - **Correlated failure.** Builder and reviewer may share blind spots if from the same model family. Mitigated by preferring different families for the two roles where cost allows.

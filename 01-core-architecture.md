@@ -38,7 +38,7 @@ The runtime is a system service, not an application. It owns: the **coordinator*
 
 ### Layer 4 — Supervisor lens (human interface)
 
-The human never administers the native system directly. The lens projects the object graph: intents, branches on a timeline, diffs as object changes ("these 14 objects, changed by these 2 agents, for this reason"), verdicts, costs, and one-action rollback to any prior root. Approval is itself a recorded capability grant. A conventional desktop exists only inside the Linux guest.
+The human never administers the native system directly. The lens projects the object graph: intents, branches on a timeline, diffs as object changes ("these 14 objects, changed by these 2 agents, for this reason"), verdicts, resource use, and one-action rollback to any prior root. Approval is itself a recorded capability grant. A conventional desktop exists only inside the Linux guest.
 
 ### The Linux guest
 
@@ -68,7 +68,7 @@ Building on the Linux kernel itself was rejected without prototyping: it makes L
 Every claim is a scoreboard row, measured against current Ubuntu LTS and NixOS on identical hardware, published per release. The architecture is falsified if it loses rows it claims:
 
 - **Fork cost:** full system fork (store root + live memory CoW) <10 ms, vs. the Linux composite (VM snapshot + overlay + git) measured in seconds. Target: **≥100× faster**.
-- **Agent task time:** a fixed 20-task agent benchmark (code change, config change, data transform, recovery from induced failure): wall-clock and cost per judge-passed task. Target: **≥3× faster** than the same agents on the Linux guest, driven by function-call service access, store-query retrieval, and fork-per-attempt parallelism.
+- **Agent task time:** a fixed 20-task agent benchmark (code change, config change, data transform, recovery from induced failure): wall-clock and usage per judge-passed task. Target: **≥3× faster** than the same agents on the Linux guest, driven by function-call service access, store-query retrieval, and fork-per-attempt parallelism.
 - **Rollback:** "reject this state" to running the prior root: target **<1 s**, vs. minutes for a distro restore.
 - **Native call overhead:** store read/write and service-call latency vs. Linux syscall + filesystem equivalents (LMbench-style): target **parity or better**, replicating Asterinas's 1.08 LMbench methodology.
 - **Footprint:** idle RAM/storage of the native system (guest off) vs. a minimal server distro: target **≤50%**.

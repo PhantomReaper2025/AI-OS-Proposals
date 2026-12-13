@@ -25,7 +25,7 @@ Pushes are rationed by rule, not by a settings menu — allowed for exactly thre
 Approval is the security boundary of the whole OS, designed against deception — including by a confused or compromised agent:
 
 - **Fixed layout, no agent free-text in the decision zone.** Goal (the confirmed restatement) → What actually changed (system-generated object diff, not agent prose) → Judge results (failures named) → Cost → Reversibility ("undo returns to state #412"). Agent explanation lives *below*, fenced as commentary.
-- **Permission changes are the loudest element.** Any new capability (network, object scope, spending) gets a separate red-bordered block with its own toggle — it cannot ride along inside a routine approval.
+- **Permission changes are the loudest element.** Any new capability (network, object scope, resource usage) gets a separate red-bordered block with its own toggle — it cannot ride along inside a routine approval.
 - **No urgency theatre.** Never "expires in 10 minutes." Manufactured urgency is how rubber-stamping happens.
 - **Friction scales with blast radius.** Small, reversible, no permissions: one tap. System-wide or permission-granting: hold-to-confirm, full diff rendered.
 - **Blind spots are shown.** "Not verified: behaviour under low disk." Hiding what the judge didn't check is a lie by omission.
@@ -46,11 +46,11 @@ Human apps (browser, office, media) live in the Linux guest, reached with one ac
 
 ### 1. The morning briefing
 
-07:30. One buzz. The briefing card: "Good morning. Health: green. Overnight: 6 tasks completed, 1 decision waiting, €0.42 spent. Scoreboard: backups 40→11 min (merged), everything else steady." The human reads the waiting decision's approval sheet, approves, drinks coffee. Total: under a minute. The six completed tasks are listed for anyone who wants them — nobody has to. The day the briefing takes ten minutes, the design has failed — and the briefing reports its own reading time weekly to prove it hasn't.
+07:30. One buzz. The briefing card: "Good morning. Health: green. Overnight: 6 tasks completed, 1 decision waiting, overnight usage nominal. Scoreboard: backups 40→11 min (merged), everything else steady." The human reads the waiting decision's approval sheet, approves, drinks coffee. Total: under a minute. The six completed tasks are listed for anyone who wants them — nobody has to. The day the briefing takes ten minutes, the design has failed — and the briefing reports its own reading time weekly to prove it hasn't.
 
 ### 2. Approving a change from the phone
 
-14:20, on a bus, one hand on a rail. Push: "Decision waiting: photo library re-indexing." Thumb opens it. The sheet: Goal — "Make photo search instant; don't delete or move any originals." Changes — "New index object; 0 originals touched; old index kept." Judge — "11/11 checks passed. Not verified: search quality on pre-2015 photos." Cost — "€0.06, 4 minutes, no new permissions." Reversibility — "Undo returns to state #587." One tap (small blast radius, no permissions). "Merged. Undo available on the timeline." Elapsed: ~20 seconds, one-handed — and no trust-me moment, because every fact came from the system and judge, not the requesting agent.
+14:20, on a bus, one hand on a rail. Push: "Decision waiting: photo library re-indexing." Thumb opens it. The sheet: Goal — "Make photo search instant; don't delete or move any originals." Changes — "New index object; 0 originals touched; old index kept." Judge — "11/11 checks passed. Not verified: search quality on pre-2015 photos." Usage — "light, 4 minutes, no new permissions." Reversibility — "Undo returns to state #587." One tap (small blast radius, no permissions). "Merged. Undo available on the timeline." Elapsed: ~20 seconds, one-handed — and no trust-me moment, because every fact came from the system and judge, not the requesting agent.
 
 ### 3. Undoing a bad day
 
@@ -69,7 +69,7 @@ Human apps (browser, office, media) live in the Linux guest, reached with one ac
 - **Desktop with an agent sidebar.** Rejected: the human becomes a second operator competing with the agents, every native tool grows a human GUI, and it contradicts the locked supervisor decision.
 - **Pure chat.** Rejected as the *sole* interface: good for intent, poor for comparison, approval, and history. It survives as an input channel into the structured flow.
 - **Approve everything manually.** Rejected: it maximises fatigue and guarantees rubber-stamping — the strictest-looking option is the least safe in practice.
-- **Auto-approve below a cost limit.** Rejected: cost is not blast radius — a €0.00 change can grant a permission or delete the wrong object. The threshold is significance (scope + permissions + reversibility), not price.
+- **Auto-approve below a usage limit.** Rejected: usage is not blast radius — a zero-usage change can grant a permission or delete the wrong object. The threshold is significance (scope + permissions + reversibility), not consumption.
 
 ## How we prove it's better
 

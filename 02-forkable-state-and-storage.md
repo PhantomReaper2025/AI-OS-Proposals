@@ -84,7 +84,7 @@ Against NixOS and Ubuntu on identical hardware, running identical agent tasks:
 
 1. **Chunk-store substrate for v1:** object layer on top of btrfs/ZFS CoW (fast to prototype, inherits snapshot machinery) or a native chunk store (cleaner, much slower to reach)? Prototype-on-btrfs is pragmatic, but the abstraction boundary must keep the substrate replaceable.
 2. **Running-process state:** this proposal versions *stored* state, not live processes/sockets/GPU state. Is fork-at-rest (services restart from their `ServiceDef` on the new head) sufficient for v1, or do we need CRIU-style checkpointing into the graph for a true "fork a running system"?
-3. **Retention economics:** is 30 days right for losing branches, and how is pinning priced/presented so archives don't grow without bound?
+3. **Retention economics:** is 30 days right for losing branches, and how is pinning metered/presented so archives don't grow without bound?
 4. **Schema evolution:** when object types change version — migrate eagerly, lazily on read, or never (readers handle all historical versions)? This shapes long-term complexity more than any other choice here.
 5. **Multi-machine:** content addressing makes replication trivial and verifiable, but judge promotion across machines raises a consensus question this proposal defers. Single-machine first — confirm or challenge.
 

@@ -21,7 +21,7 @@ Resources are charged to **forks**, not tasks, because forks are what the superv
 
 - **Memory:** copy-on-write against the parent snapshot; a fork is charged only for pages it dirties, so 50 forks of a 2 GB image cost 2 GB plus deltas, not 100 GB. Hard cap per fork (default 4 GB dirty); hitting it freezes the fork rather than pressuring the host into swap.
 - **CPU:** a token bucket in core-milliseconds with burst allowance. Forks may borrow idle capacity from each other, never from reserved classes.
-- **Model spend:** a token/dollar budget enforced by the Model Service — kernel-visible, because this is the budget that actually bankrupts people.
+- **Model usage:** a token budget enforced by the Model Service — kernel-visible, because this is the resource a swarm burns fastest and least visibly.
 - **Lifetime:** a TTL (default 1 hour). Expiry means checkpoint-and-justify: renew with evidence of progress, or be snapshotted and parked wholesale.
 
 Runaway handling is mechanical: soft limit → throttle and notify the coordinator; hard limit → checkpoint, kill, leave a tombstone the supervisor can inspect or resurrect. No agent can take down siblings sharing none of its budget.
@@ -51,13 +51,13 @@ In a forked swarm the same build and test suite run dozens of times against near
 
 ### 6. Model calls as an OS service
 
-No agent talks to a model API directly. The **Model Service** alone holds provider credentials and can spend money:
+No agent talks to a model API directly. The **Model Service** alone holds provider credentials and makes the provider calls:
 
 - **Queueing and rate limits:** per-provider token buckets matching real API limits, queued with per-fork fairness — smooth, 429-free throughput instead of every agent discovering the limit and retry-storming it.
-- **Routing:** each call declares a requirement class (frontier, fast/cheap, local-only, privacy-mandated). The router maps it to a provider or local model by price, latency, and remaining fork budget, and may downgrade a class under budget pressure — recorded on the timeline, never silently.
+- **Routing:** each call declares a requirement class (frontier, fast/cheap, local-only, privacy-mandated). The router maps it to a provider or local model by capability, latency, and remaining fork envelope, and may downgrade a class under envelope pressure — recorded on the timeline, never silently.
 - **Dedup:** identical in-flight prompts (same model, same context hash) collapse to one provider call waking multiple mailboxes — forks exploring the same sub-problem hit this constantly.
-- **Cost enforcement:** a call is admitted only if the fork's budget covers its worst-case cost (max tokens × price). Exhaustion parks the fork's tasks and escalates to the coordinator; a paid-for response is never killed mid-stream.
-- **Local vs API:** local inference is scheduled as COMPUTE on the machine's CPU/GPU budget; API calls as MODEL-WAIT. They are substitutable per requirement class, shifting load on-device when API budget or network binds, off-device when thermals or compute bind.
+- **Usage enforcement:** a call is admitted only if the fork's envelope covers its worst-case usage (max tokens). Exhaustion parks the fork's tasks and escalates to the coordinator; a response already in flight is never killed mid-stream.
+- **Local vs API:** local inference is scheduled as COMPUTE on the machine's CPU/GPU budget; API calls as MODEL-WAIT. They are substitutable per requirement class, shifting load on-device when the API envelope or network binds, off-device when thermals or compute bind.
 
 ### 7. Energy and thermal awareness
 
@@ -66,8 +66,8 @@ This OS runs on one owned machine, not a datacenter, so thermal and power state 
 ## Key decisions
 
 1. **Fork, not process, is the accounting and kill unit** — budgets, TTLs, checkpoints attach to forks.
-2. **Waiting is classified and priced** — MODEL-WAIT/HUMAN-WAIT are near-zero-residency scheduler states, not "blocked threads."
-3. **Model spend is a kernel-visible resource**, hard-budgeted per fork *before* the call.
+2. **Waiting is classified and accounted** — MODEL-WAIT/HUMAN-WAIT are near-zero-residency scheduler states, not "blocked threads."
+3. **Model usage is a kernel-visible resource**, hard-capped per fork *before* the call.
 4. **Build/test caching is a shared OS service**, guarded by judge spot-re-verification.
 5. **Strict 4-class priority** (human > judge > swarm > background), human capacity reserved.
 6. **Cooperative checkpointing at yield points**, kill-and-resume as backstop — the same mechanism powers forks and time-travel.
@@ -92,12 +92,12 @@ Same swarm workload, same hardware, Linux baseline (current distro, process-per-
 | Cache hit value | 10-fork swarm, one codebase, 1 hour | ≥ 70% of build/test seconds cache-served; spot-check failures: 0 tolerated |
 | Judge throughput | Tasks verified/hour, fixed hardware | ≥ 3× baseline |
 | Human responsiveness | P0 latency at max P2/P3 load | p95 ≤ 50 ms, zero starvation |
-| Cost control | Deliberately runaway fork | Spend halts at budget ±0%; zero charges after kill |
+| Usage control | Deliberately runaway fork | Usage halts at envelope ±0%; zero calls after kill |
 | Thermal honesty | Max load, 1 hour | Every derate a timeline event; parked ≈ 0 W |
 
 ## Risks
 
-- **This is the least-proven layer of the OS.** Forkable state has partial precedents; a wait-class-aware scheduler with spend as a resource has none at OS level. Mitigation: every mechanism degrades gracefully — parked tasks to suspended processes, fork budgets to cgroup caps, the Model Service to a proxy — so a boring version can ship and tighten.
+- **This is the least-proven layer of the OS.** Forkable state has partial precedents; a wait-class-aware scheduler with usage as a resource has none at OS level. Mitigation: every mechanism degrades gracefully — parked tasks to suspended processes, fork budgets to cgroup caps, the Model Service to a proxy — so a boring version can ship and tighten.
 - **Misclassification and gaming.** Wrong wait-classes collapse fairness; a wrong "cache-safe" or "needs the frontier model" judgment errs in the expensive direction. Classifiers will be wrong sometimes.
 - **Checkpoint semantics for external state.** A task checkpointed after sending a network request or half-streaming a response cannot be naively resumed. Tasks with irreversible side effects need idempotency contracts, and some will violate them.
 - **The judge's 5% spot-check is a security parameter disguised as a performance one.** A poisoned cache or wrong test selection can pass bad code at 5%; raising the rate costs the throughput that justifies the cache.
@@ -106,7 +106,7 @@ Same swarm workload, same hardware, Linux baseline (current distro, process-per-
 ## Open questions
 
 1. What is the real wait-class distribution? The 60–90% model-wait figure is an estimate; the first prototype must instrument a real swarm and publish the true breakdown before parked-state targets are finalized.
-2. Budgets in dollars, tokens, or abstract credits? Dollars are honest but prices shift under a running fork; credits are stable but hide real cost.
+2. Budgets in tokens or abstract credits? Tokens are honest but provider behaviour shifts under a running fork; credits are stable but hide real consumption.
 3. When a fork loses, what happens to its in-flight, already-paid model calls — harvested into the winner, discarded, or charged to both?
 4. Should the judge's spot-check rate be adaptive — rising when changes touch capability-escalating or judge-adjacent code?
 5. Where does local inference sit when the GPU also drives the supervisor's display — P2, or its own class with display preemption rights?
