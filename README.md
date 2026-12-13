@@ -8,10 +8,12 @@ Produced 2026-12-13 by a 12-agent proposal swarm, from the design talk that prec
 
 **External review applied 2026-12-13:** an outside reviewer (Claude) read the full set and found real flaws — data loss in the original fork-commit model, no recombination path for split work, a wrong Phase 1 metric, overstated Asterinas readiness, and an unfunded verification budget. The review, Friday's source-checked reconciliation, and the resulting amendments to docs 01, 02, 05, 06, 07 and 12 are in [13 — External review and reconciliation](13-external-review-claude-2026-12-13.md). Where an amendment and an original section conflict, the amendment wins.
 
+**North star corrected 2026-12-13 (later the same day):** Phantom clarified the vision itself — see [00 — The Vision: North Star](00-vision-north-star.md). The OS is a general-purpose system with its own self-learning AI built in, with **two first-class users**: a human who uses the PC manually through a real desktop, and the OS's own AI operating the same system natively (OS-level interfaces, not MCP-style screenshot/mouse control). It is not an OS for Friday or any existing agent. **Doc 00 supersedes locked decisions 1–2 below and reframes doc 08; where anything in this repo conflicts with doc 00, doc 00 wins.**
+
 ## Locked decisions (from the design talk, not up for re-litigation inside the proposals)
 
-1. **Agent-primary, human-real.** Agents are the OS's primary user. The human is a supervisor, not a desktop operator.
-2. **Human = supervisor with a time-travel view.** Intent in, branches and verdicts out; approval and undo happen on a timeline, not in a terminal.
+1. **Two first-class users** *(corrected by doc 00, 2026-12-13; originally "agent-primary, human as supervisor only")*. The human uses the PC manually through a real desktop; the OS's own AI uses the same system natively. Neither is a degraded mode of the other.
+2. **Human = operator *and* supervisor.** Hands-on desktop use for the human's own work, plus the time-travel supervisor view (intent in, branches and verdicts out; approval and undo on a timeline) for overseeing the AI's work.
 3. **Forkable state.** The whole system branches cheaply; agents work on forks, never on the live mainline.
 4. **Linux is a guest, not the foundation.** Legacy apps run in an isolated compatibility box.
 5. **"Better" is a scoreboard.** Boot, fork, rollback, find, task-completion, cost — measured against tuned Ubuntu / NixOS / Arch on the same hardware, losses published.
@@ -22,6 +24,7 @@ Friday's proposed default, used by most proposals but **not yet confirmed by Pha
 
 | # | Document | One-line verdict |
 | --- | --- | --- |
+| 00 | [The Vision: North Star](00-vision-north-star.md) | Phantom's corrected vision (2026-12-13): a general OS with its own self-learning AI; human on a real desktop + AI operating natively, one shared state; beats Fedora, Arch+Hyprland and MCP PC control. Supersedes everything it conflicts with. |
 | 01 | [Core architecture](01-core-architecture.md) | Five-layer native world on a Rust framekernel (Asterinas-style discipline, TCB ≤15%) — but the Linux ABI is rejected as the *native* interface; it belongs to the guest. |
 | 02 | [Forkable state & storage](02-forkable-state-and-storage.md) | One content-addressed typed object graph; a system is a head pointer, so forks are O(1), rollback is a pointer move, and storage costs only what changed. |
 | 03 | [A new programming language — "Lattice"](03-new-programming-language.md) | Yes to a new AI-native language — but gated: Rust builds everything first; Lattice is adopted component-by-component only where it beats Rust on a frozen scoreboard. |
