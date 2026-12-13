@@ -64,3 +64,16 @@ Honesty section — it stays permanently:
 - Does idle RAM count the Linux guest when it is running but idle, or only the native system? (Proposal: report both, headline is native-only.)
 - Is boot measured from power-on, from VM start, or from snapshot resume — and which one is the headline number? (Proposal: VM start, cold, with resume reported alongside.)
 - At what win margin does a row count as "won" for marketing purposes — the table says "enough to matter," but the exact threshold (proposal: ≥ 25% or ≥ 2×, depending on the metric) needs Phantom's call.
+
+
+---
+
+## Amendment 2026-12-13 — external review fixes (see doc 13)
+
+The fork-a-system row above benchmarks against the wrong baseline: VM clones (minutes) and filesystem snapshots (seconds) are not the best Linux can do, and beating them proves little. Research systems on stock Linux already do far better — BranchFS (*Fork, Explore, Commit*, ASPLOS 2026 workshop) creates copy-on-write filesystem branches in under 350 µs with sub-millisecond commits, and CRIU-class checkpoint/restore handles process memory in the low tens of milliseconds for small states.
+
+**Corrections that supersede the fork row:**
+
+- The baseline for every fork/rollback row is the **best available Linux mechanism** (BranchFS-class branching, CRIU-class restore, btrfs/ZFS snapshots — whichever is fastest for that operation), measured on the same hardware, not distro defaults.
+- **Fork speed alone is not the moat and is no longer claimed as one.** The claim that survives is narrower and harder: no Linux mechanism today forks *the whole typed system* — code, configuration, services, memory and effect-boundaries — as one coherent, judged, rollbackable unit. Scoreboard rows must measure that whole-system operation against the best *composition* of Linux mechanisms attempting the same thing.
+- Where the composed Linux baseline matches the target, the row is lost and published as lost, per this document's own rules.

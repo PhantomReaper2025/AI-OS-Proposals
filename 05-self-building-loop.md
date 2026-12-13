@@ -89,3 +89,13 @@ The builder — jcode today — is a pinned, versioned component, recorded in th
 - Which decisions should graduate from human approval to standing approval once the loop has a track record — and what track record, measured how, earns that?
 - When builder and reviewer disagree and tests pass, what is the escalation path — a third model, human line review, or default to reject?
 - How are prompts and swarm policy attributed when a regression traces back not to code but to a coordinator instruction?
+
+
+---
+
+## Amendment 2026-12-13 — external review fixes (see doc 13)
+
+1. **Two resolution modes, chosen per task by the coordinator.** The original text applied winner-takes-all to everything; that only fits one of the two ways work is actually split.
+   - *Race mode* — several workers attempt the **same** task independently. Winner-takes-all applies exactly as described above: judge scores all forks, one winner, losers archived and minable.
+   - *Decomposition mode* — the coordinator splits a task into **complementary pieces** owned by different workers. There is no single winner. Finished pieces enter a **merge queue**: integrated onto mainline one at a time, in dependency order, with the judge re-run after each integration. A piece that breaks the integrated result is bounced back to its worker with the failure attached; the queue never integrates two pieces simultaneously.
+2. **Forks never perform irreversible external effects.** A fork's view of the outside world is recorded or mocked: an email a fork "sends" is captured, an order it "places" is simulated, a trade it "executes" is paper-only. Real effects are issued only from mainline, only after the winning change is approved, and are listed on the approval sheet as effects that *will* happen — because once they happen, no rollback in this design can undo them.

@@ -87,3 +87,17 @@ Against NixOS and Ubuntu on identical hardware, running identical agent tasks:
 3. **Retention economics:** is 30 days right for losing branches, and how is pinning priced/presented so archives don't grow without bound?
 4. **Schema evolution:** when object types change version — migrate eagerly, lazily on read, or never (readers handle all historical versions)? This shapes long-term complexity more than any other choice here.
 5. **Multi-machine:** content addressing makes replication trivial and verifiable, but judge promotion across machines raises a consensus question this proposal defers. Single-machine first — confirm or challenge.
+
+
+---
+
+## Amendment 2026-12-13 — external review fixes (see doc 13)
+
+The original text let a winning branch replace mainline as a whole snapshot, and let undo repoint mainline at an older root. That can destroy anything created in between. **The following rules supersede that model wherever they conflict:**
+
+1. **Three state domains, three fork rules.**
+   - *System state* (code, configuration, service definitions): forkable, rollbackable, winner-takes-all as described above.
+   - *User data* (the human's files and anything they create): **never rolled back.** Forks read it copy-on-write; nothing a fork does can delete or revert the live version.
+   - *External effects* (anything that leaves the machine — messages sent, orders placed, trades executed): **outside fork semantics entirely.** See proposal 05's amendment: forks act on recorded/mocked effects; real effects happen only on mainline, after approval.
+2. **Commit is a change-list, not a snapshot swap.** A winning fork's divergence is applied as its typed change-list onto the *current* mainline head — which may have moved since the fork was taken — and the result is re-judged before it becomes the new head. If the change-list no longer applies cleanly, the fork goes back through the loop; it never overwrites mainline wholesale.
+3. **Undo is domain-scoped.** Rolling back system state never touches user data. The timeline view must show the two domains separately, so the supervisor can see exactly what an undo will and will not change.

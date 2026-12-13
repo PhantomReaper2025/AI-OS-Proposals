@@ -111,3 +111,17 @@ Baselines: an LTS Linux distro and NixOS, same hardware, workload, and harness. 
 3. **Replay vs privacy:** recording external inputs makes replay faithful but may capture sensitive payloads. Hash-and-refetch, encrypt, or accept divergence — where is the line?
 4. **Driver strategy:** real drivers are large and often Linux-binary-only. Does the Linux guest carry real hardware in v1, and which drivers justify native rewrites?
 5. **What counts as "core"?** The MTBF target depends on the core-service list — a policy choice that can be gamed. Who fixes it, and how does it evolve?
+
+
+---
+
+## Amendment 2026-12-13 — external review fixes (see doc 13)
+
+The verification table above budgets ≈3.5–6.5 person-years in total (capability checker 2–4, fork engine 1–2, watchdog chain 3–6 person-months). Proposal 12's roadmap is 9–15 months part-time. Both numbers were allowed to stand side by side; they cannot.
+
+**Scope cut, effective until a later gate re-funds it:**
+
+- **Boot/watchdog chain:** full state-machine verification stays — it is small, and the unbrickable claim rests on it.
+- **Capability checker:** reduced to a machine-checked model of the specification plus property-based testing of the implementation. Full functional proof is deferred.
+- **Fork/checkpoint engine:** reduced to proofs of the two core invariants (a checkpoint restores exactly what it captured; a fork cannot mutate its parent) over the core algorithm, not the full implementation.
+- The claim discipline in this document applies to the reduced scope: the OS may claim "verified" only for what is actually verified at the time of the claim, at the level actually achieved.

@@ -6,6 +6,8 @@ The goal, in Phantom's words: something genuinely new — the best, most upgrada
 
 Produced 2026-12-13 by a 12-agent proposal swarm, from the design talk that preceded it. Status: **design exploration only — no build approved, no build started.**
 
+**External review applied 2026-12-13:** an outside reviewer (Claude) read the full set and found real flaws — data loss in the original fork-commit model, no recombination path for split work, a wrong Phase 1 metric, overstated Asterinas readiness, and an unfunded verification budget. The review, Friday's source-checked reconciliation, and the resulting amendments to docs 01, 02, 05, 06, 07 and 12 are in [13 — External review and reconciliation](13-external-review-claude-2026-12-13.md). Where an amendment and an original section conflict, the amendment wins.
+
 ## Locked decisions (from the design talk, not up for re-litigation inside the proposals)
 
 1. **Agent-primary, human-real.** Agents are the OS's primary user. The human is a supervisor, not a desktop operator.
@@ -48,6 +50,7 @@ Friday's proposed default, used by most proposals but **not yet confirmed by Pha
 3. **Rust-only vs Lattice.** 04 says Rust-only for native code; 03 designs a successor language. The staged gate in 03 (Lattice must beat Rust by +15 pts agent success, ≥30% fewer repair loops, within 10% performance) is the proposed resolution. **Needs:** Phantom to accept the gate as the standing rule.
 4. **Ambition vs the red team's cap.** 01–11 design the full system; 12 concludes the whole thing is only worth doing as a capped bet (~$500 to the Phase 1 gate, 90-day kill clock, and a KVM host that doesn't exist yet and isn't authorised under the $0-spend rule). **Needs:** Phantom's call — the proposals describe the destination; 12 prices the first step and its kill switch.
 5. **Sequencing.** 12 spikes the loop (fork + judge + one benchmark win) on stock Linux first; several other proposals assume native components early. **Needs:** one roadmap — 12's order is cheaper to kill, the others' order is faster to learn the native lessons.
+6. **Two kernels: speed vs containment.** *(Added 2026-12-13, from the external review in doc 13 — the original list missed this.)* 01's framekernel puts services in one address space for function-call speed, trusting Rust's language boundary. 04, 07 and 10 isolate drivers and services behind hardware boundaries so a crash stays contained. Both benefit claims cannot be held at full strength simultaneously: language isolation is not hardware isolation. **Needs:** Phantom's tiering decision — which services, if any, earn kernel residency, and what containment that forfeits.
 
 ## Reading order
 

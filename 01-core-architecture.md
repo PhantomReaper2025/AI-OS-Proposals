@@ -90,3 +90,11 @@ Every claim is a scoreboard row, measured against current Ubuntu LTS and NixOS o
 3. **Where does the judge live physically?** "External" must mean a separate trust domain — separate machine, minimal host, or enclave? Assumed separate; deployment doesn't exist yet.
 4. **WASM or address spaces for the sandbox tier — or both?** WASM is cheaper to fork; address spaces run unmodified binaries. This shapes the component SDK.
 5. **How much of the timeline stays hot?** Every fork forever is ideal for the supervisor view, but storage is finite. What's the cold-storage policy for loser branches, and who — human or policy — decides?
+
+
+---
+
+## Amendment 2026-12-13 — external review fixes (see doc 13)
+
+- **Asterinas readiness was overstated.** Its own book: no KVM support yet, so virtualisation on Asterinas runs under QEMU/TCG software emulation. The performance figures quoted in this proposal come from single-CPU benchmark configurations. Two consequences: (a) the Layer 3 guest target of "≥95% of bare-metal Linux CPU performance" is **suspended** — it is unreachable on an Asterinas-derived core until a KVM-class hypervisor exists, and any guest-performance claim must be re-measured on the actual core; (b) all Asterinas-derived speed expectations in this document are hypotheses to re-measure multi-core, not inherited results.
+- **Isolation tiering is an open decision (README conflict #6).** This proposal's framekernel buys speed with *language-enforced* isolation inside one address space. Proposals 04, 07 and 10 buy containment with *hardware* isolation. Both benefit claims cannot be held at full strength at once. Until Phantom decides the tiering (which services, if any, earn kernel residency, and what crash-containment that forfeits), read this document's speed claims and 07's containment claims as alternatives under negotiation, not as a combined promise.
