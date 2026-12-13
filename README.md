@@ -48,6 +48,7 @@ Friday's proposed default, used by most proposals but **not yet confirmed by Pha
 | 18 | [The Native Application Framework](18-native-application-framework.md) | One app, two interfaces: a single state schema + typed action catalogue in the doc-02 graph, with the GUI and the AI's semantic interface generated as two projections — parity compiler-checked, dual-edit conflicts as objects the AI never wins by speed. |
 | 19 | [Hardware & GPU Architecture](19-hardware-and-gpu-architecture.md) | One frozen reference target (AMD APU / unified memory; breadth is a non-goal); the GPU's three jobs under strict arbitration — display frames preempt everything, inference yields at token boundaries, the guest gets virtio-gpu only. |
 | 20 | [Master Build Plan](20-master-build-plan.md) | Grok's complete build plan, written at Phantom's request after reading docs 00–19: every conflict decided (hybrid on #6), Phase 0–4 fully specified, gates tickable, kill criteria intact. A plan, not an approval — Phase 0 still needs Phantom's go and the host gate stands. |
+| 21 | [System Inventory & Rewrite Plan](21-system-inventory-and-rewrite-plan.md) | Grok's companion to doc 20: every layer, service, driver class and app tier named — virtio beachhead, NVMe-first bare metal, G0/G1/G2 app tiers, the measured-replacement rewrite rule, and the never-rewrite list. |
 
 ## Where the proposals agree
 
