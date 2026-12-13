@@ -10,6 +10,8 @@ Produced 2026-12-13 by a 12-agent proposal swarm, from the design talk that prec
 
 **North star corrected 2026-12-13 (later the same day):** Phantom clarified the vision itself — see [00 — The Vision: North Star](00-vision-north-star.md). The OS is a general-purpose system with its own self-learning AI built in, with **two first-class users**: a human who uses the PC manually through a real desktop, and the OS's own AI operating the same system natively (OS-level interfaces, not MCP-style screenshot/mouse control). It is not an OS for Friday or any existing agent. **Doc 00 supersedes locked decisions 1–2 below and reframes doc 08; where anything in this repo conflicts with doc 00, doc 00 wins.**
 
+**Second external review + two new proposals, 2026-12-13:** ChatGPT re-read the full repo after the vision correction and revised its earlier quick assessment — filed verbatim with Friday's reconciliation as [14 — External review: ChatGPT](14-external-review-chatgpt-2026-12-13.md). Mostly convergence with doc 13, but it found a real hole: doc 00 makes self-learning central and no proposal owned it. Phantom ordered both gaps closed — [15 — The Learning Architecture](15-learning-architecture.md) and [16 — The Human Desktop](16-human-desktop.md) were written the same day.
+
 ## Locked decisions (from the design talk, not up for re-litigation inside the proposals)
 
 1. **Two first-class users** *(corrected by doc 00, 2026-12-13; originally "agent-primary, human as supervisor only")*. The human uses the PC manually through a real desktop; the OS's own AI uses the same system natively. Neither is a degraded mode of the other.
@@ -37,6 +39,9 @@ Friday's proposed default, used by most proposals but **not yet confirmed by Pha
 | 10 | [Upgradability & components](10-upgradability-and-components.md) | Every service is a stateless, typed-interface component (WASM by default, native Rust for the trusted core) — live upgrade is a pointer flip, downgrade is the same flip backwards. |
 | 11 | [Scheduling & resources](11-scheduling-and-resources.md) | Waiting is the normal state: model-waiting tasks park at ≤64 KB, the *fork* is the unit of budgets, and an OS-level Model Service owns all provider calls, rate limits and spend. |
 | 12 | [Roadmap, costs & red team](12-roadmap-costs-and-red-team.md) | 9–15 months part-time and ~$2,000–3,500 model spend *if* it goes the distance — and the strongest honest case that it fails. Verdict: worth it only as a capped research bet with kill criteria written in advance. |
+| 14 | [External review: ChatGPT](14-external-review-chatgpt-2026-12-13.md) | Second outside review, post-vision-correction: mostly convergence with doc 13, one genuine find — self-learning was central to doc 00 and owned by no proposal. |
+| 15 | [The Learning Architecture](15-learning-architecture.md) | Learning as memory engineering, not training: four typed stores as versioned doc-02 objects, promoted only through judged fork trials, capability-free per doc 09, forgettable by design. |
+| 16 | [The Human Desktop](16-human-desktop.md) | A real desktop held to Fedora's polish and Hyprland's feel: one shared state with two projections (human spatial, AI semantic), takeover as a physical law, doc 08's oversight as a workspace inside it. |
 
 ## Where the proposals agree
 
