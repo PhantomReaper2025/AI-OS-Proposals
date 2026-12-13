@@ -1,1 +1,58 @@
 # AI-OS-Proposals
+
+Design proposals for a clean-slate, AI-native operating system — **not** an AI-maintained Linux.
+
+The goal, in Phantom's words: something genuinely new — the best, most upgradable and most comfortable AI OS, where a human can use it too, and it's freaking fast: faster than the other Linuxes, stabler, and more awesome. Every one of those claims has to be *measurable*, or it doesn't ship.
+
+Produced 2026-12-13 by a 12-agent proposal swarm, from the design talk that preceded it. Status: **design exploration only — no build approved, no build started.**
+
+## Locked decisions (from the design talk, not up for re-litigation inside the proposals)
+
+1. **Agent-primary, human-real.** Agents are the OS's primary user. The human is a supervisor, not a desktop operator.
+2. **Human = supervisor with a time-travel view.** Intent in, branches and verdicts out; approval and undo happen on a timeline, not in a terminal.
+3. **Forkable state.** The whole system branches cheaply; agents work on forks, never on the live mainline.
+4. **Linux is a guest, not the foundation.** Legacy apps run in an isolated compatibility box.
+5. **"Better" is a scoreboard.** Boot, fork, rollback, find, task-completion, cost — measured against tuned Ubuntu / NixOS / Arch on the same hardware, losses published.
+
+Friday's proposed default, used by most proposals but **not yet confirmed by Phantom**: branch resolution is *winner-takes-all* — an external judge scores each fork, the winner becomes mainline, losers stay archived on the timeline and can be mined later by deliberate cherry-pick. No automatic merging of system states.
+
+## The proposals
+
+| # | Document | One-line verdict |
+| --- | --- | --- |
+| 01 | [Core architecture](01-core-architecture.md) | Five-layer native world on a Rust framekernel (Asterinas-style discipline, TCB ≤15%) — but the Linux ABI is rejected as the *native* interface; it belongs to the guest. |
+| 02 | [Forkable state & storage](02-forkable-state-and-storage.md) | One content-addressed typed object graph; a system is a head pointer, so forks are O(1), rollback is a pointer move, and storage costs only what changed. |
+| 03 | [A new programming language — "Lattice"](03-new-programming-language.md) | Yes to a new AI-native language — but gated: Rust builds everything first; Lattice is adopted component-by-component only where it beats Rust on a frozen scoreboard. |
+| 04 | [Rust-everything & drivers](04-rust-everything-and-drivers.md) | Literal Rust-everything is rejected (firmware blobs, GPU). Rust-only for native code, virtio as the driver beachhead, Linux drivers rented via IOMMU-isolated guest passthrough. |
+| 05 | [The self-building loop](05-self-building-loop.md) | Intent → coordinator task graph → fork-per-worker swarm → host-side judge → reviewer model → human approval, with hard budget stops and structural anti-gaming rules. |
+| 06 | [Performance scoreboard](06-performance-scoreboard.md) | A 10-row benchmark table vs tuned Linux baselines, every row labelled Plausible or Speculative — plus the honest losses (guest apps, GPU) published up front. |
+| 07 | [Stability & verification](07-stability-and-verification.md) | "Stabler" is earned mechanically: isolated components restart from proven checkpoints, the main timeline contains only gate-passed states, formal verification is spent on exactly three small targets. |
+| 08 | [Human supervisor UX](08-human-supervisor-ux.md) | Phone-first loop — ask, watch forks, read the judge's plain-language verdict, approve or undo — with push notifications rationed to decisions, money and breakage. |
+| 09 | [Security & capabilities](09-security-and-capabilities.md) | No root, no ambient authority: task-scoped, time-boxed, attenuation-only capabilities; vault-brokered secrets; prompt injection treated as an OS-level threat that cannot mint privilege. |
+| 10 | [Upgradability & components](10-upgradability-and-components.md) | Every service is a stateless, typed-interface component (WASM by default, native Rust for the trusted core) — live upgrade is a pointer flip, downgrade is the same flip backwards. |
+| 11 | [Scheduling & resources](11-scheduling-and-resources.md) | Waiting is the normal state: model-waiting tasks park at ≤64 KB, the *fork* is the unit of budgets, and an OS-level Model Service owns all provider calls, rate limits and spend. |
+| 12 | [Roadmap, costs & red team](12-roadmap-costs-and-red-team.md) | 9–15 months part-time and ~$2,000–3,500 model spend *if* it goes the distance — and the strongest honest case that it fails. Verdict: worth it only as a capped research bet with kill criteria written in advance. |
+
+## Where the proposals agree
+
+- Rust-first for native code; a new language, if any, earns its place later (03 + 04).
+- The judge — tests, benchmarks, permissions, scoreboard — lives outside anything the agents can edit (05 + 07 + 09).
+- Forking + winner-takes-all + archived losers; nobody proposes automatic state merging (02 + 05, used by 01, 07, 08, 12).
+- Linux's ecosystem is rented (guest, drivers, apps), never rebuilt and never foundational (01 + 04).
+- Claims discipline: the OS may only call itself faster/stabler about metrics it has measured and won (06 + 07).
+
+## Where they conflict — flagged, not hidden
+
+1. **Fork latency targets differ by scope.** 02 targets <1 ms for the store-level fork (a pointer), 01 targets <10 ms for a full system fork, 06 sets <100 ms on the public scoreboard, and 12's Phase 1 spike accepts <10 s on stock Linux. These are four different operations wearing one name. **Needs:** one definition per tier, reconciled before any target is quoted.
+2. **WASM components vs native speed.** 10 makes WASM the default component tier; 01 and 06 prize function-call-speed native services for the scoreboard. 10's hybrid (WASM default, native for the trusted core) is the proposed resolution, but the WASM performance tax has never been measured in this design. **Needs:** a measurement, not a vote.
+3. **Rust-only vs Lattice.** 04 says Rust-only for native code; 03 designs a successor language. The staged gate in 03 (Lattice must beat Rust by +15 pts agent success, ≥30% fewer repair loops, within 10% performance) is the proposed resolution. **Needs:** Phantom to accept the gate as the standing rule.
+4. **Ambition vs the red team's cap.** 01–11 design the full system; 12 concludes the whole thing is only worth doing as a capped bet (~$500 to the Phase 1 gate, 90-day kill clock, and a KVM host that doesn't exist yet and isn't authorised under the $0-spend rule). **Needs:** Phantom's call — the proposals describe the destination; 12 prices the first step and its kill switch.
+5. **Sequencing.** 12 spikes the loop (fork + judge + one benchmark win) on stock Linux first; several other proposals assume native components early. **Needs:** one roadmap — 12's order is cheaper to kill, the others' order is faster to learn the native lessons.
+
+## Reading order
+
+Start with **06** (what "better" means), then **01** and **02** (the machine), **05** (how it builds itself), **08** (what Phantom actually touches), and **12** last (what it costs and why it might fail). The rest are deep dives per layer.
+
+## Provenance
+
+Each document was written by an independent agent working only from the locked decisions above — disagreements between documents are genuine and are listed, not smoothed over. The predecessor plans (NixOS + OpenBot, and the jcode edition) live outside this repo; this repo supersedes their *approach*, not their safety principles — the external judge, rollback-for-everything, and narrow permissions all survive from them.
