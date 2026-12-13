@@ -16,6 +16,8 @@ Produced 2026-12-13 by a 12-agent proposal swarm, from the design talk that prec
 
 **Cleanup pass, 2026-12-13:** every document now carries a status header (canonical / proposal / gated / superseded-in-part / review record / plan); docs 01 and 06 gained cleanup amendments superseding their original ≥3× / ≥2× wall-clock targets per doc 13's Amdahl reconciliation; the conflict list below now records doc 20's decisions and their ratification status instead of presenting them as untouched.
 
+**Master plan programme, 2026-12-13:** Phantom ordered a full research pass over everything — every open question, every constraint, against primary sources (papers, official docs, GitHub, benchmarks). The result is the [masterplan/](masterplan/MP-00-master-plan.md) series (MP-00 synthesis + MP-01–MP-10 domain dossiers, ~44,000 words, URL-cited): **63 register decisions** closing every research-solvable question in docs 01–19, 18 per-app-class verdicts, 13 Phase 0 measurement specs and 10 golden-output task specs. Four findings moved the design (see MP-00 §1/§2.1) — most importantly, conflict #6's hybrid survives with its default *flipped*: isolation is default, kernel residency the earned exception. What research cannot close is listed honestly in MP-00 §5: five Phantom rulings, the host gate, the envelopes, and the measurements only Phase 0 and real time can produce.
+
 ## Locked decisions (from the design talk, not up for re-litigation inside the proposals)
 
 1. **Two first-class users** *(corrected by doc 00, 2026-12-13; originally "agent-primary, human as supervisor only")*. The human uses the PC manually through a real desktop; the OS's own AI uses the same system natively. Neither is a degraded mode of the other.
