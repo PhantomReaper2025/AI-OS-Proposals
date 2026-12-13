@@ -1,5 +1,7 @@
 # 16 — The Human Desktop: A Computer Worth Using With Your Own Hands
 
+> **Status:** Proposal — load-bearing (human desktop).
+
 The desktop is not the AI's dashboard with a keyboard attached. It is a real computer — windows, files, applications, a text editor at 1 a.m. — that a person uses with his own hands because it is *good*, judged against the best human desktops ever made, by someone who could leave for Arch + Hyprland tomorrow and would notice every millisecond of input lag. Doc 00 corrected the founding mistake: the human is a full manual user of this machine, first-class, not a supervisor who occasionally visits. Doc 08's amendment made the debt explicit — the supervisor view got a rigorous proposal and the desktop got a paragraph. This document pays the debt. Its thesis: **the desktop and the AI's native side are one surface, designed together from the first sketch, over one shared state** — not a human OS with an agent bolted on, and not an agent OS with a human viewport cut into it. Every design decision below is tested against both users at once, because a decision that serves only one of them is how you end up with two mediocre systems instead of one good one.
 
 ## The bars, named honestly

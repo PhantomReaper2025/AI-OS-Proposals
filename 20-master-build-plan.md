@@ -1,5 +1,7 @@
 # 20 — Master Build Plan (Grok, 2026-12-13)
 
+> **Status:** Plan — Grok's master build plan. Its §1 decisions are working positions awaiting Phantom's ratification. Not a build approval.
+
 *Filing note: produced by Grok at Phantom's request for the complete build plan — "every single detail, planning for building everything" — after his read of the full repo (README + docs 00–19, including all three external reviews and amendments). Filed verbatim below, formatting normalised. Friday's notes follow the plan. **Status: a plan, not an approval. No build is authorised by this document; Phase 0 still needs Phantom's go, and the Phase 1 host gate stands exactly where doc 12 put it.***
 
 ---

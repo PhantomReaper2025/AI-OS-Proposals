@@ -1,5 +1,7 @@
 # 09 — Security & Capabilities
 
+> **Status:** Proposal — load-bearing (capabilities & security).
+
 ## Summary
 
 This OS has no root, no sudo, and no ambient authority: nobody can do anything merely because of *who* they are. Every action requires a capability — an unforgeable token naming specific objects and actions, minted for one task, time-boxed, revocable in one step. The human supervisor approves grants above a policy threshold; a small trusted core is the only component that can mint, check, and revoke; an external judge the agents cannot edit decides which forked states become *proven*. Agents never hold raw credentials, get no network by default, and cannot turn untrusted content into privilege. Every object carries signed provenance — which agent, model, and task produced it — and every capability event lands in a hash-chained audit log that is the supervisor's timeline.

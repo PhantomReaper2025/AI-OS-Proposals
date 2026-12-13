@@ -1,5 +1,7 @@
 # 14 — External Review: ChatGPT (2026-12-13) + Reconciliation
 
+> **Status:** Review record — the evidence trail. Not a build input.
+
 Second external review, relayed by Phantom on 2026-12-13 after the vision correction (doc 00) landed. ChatGPT states it read all 15 files in the repo, including the corrected vision, all 12 technical proposals, the first external review and its amendments, and the README. This is a *revised* assessment — it explicitly retracts its own quicker first pass.
 
 Filed verbatim below (source-chip artifacts from the chat UI removed; money mentions redacted 2026-12-13 at Phantom's instruction — money is his, not the repo's), followed by Friday's reconciliation.

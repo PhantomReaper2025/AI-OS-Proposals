@@ -1,5 +1,7 @@
 # Roadmap & the Red-Team Critique
 
+> **Status:** Proposal — roadmap, kill criteria, red team. As amended; money content removed 2026-12-13 at Phantom's instruction.
+
 **Summary:** This project is buildable only as a sequence of cheap, falsifiable spikes — never as a leap to a finished OS. The smallest real version is not a kernel: it is a forkable, judge-gated agent workbench on stock Linux that beats NixOS on three measured numbers (fork time, rollback time, agent task-completion time) within 90 days, or it dies. Each phase below has a resource envelope — set by Phantom and deliberately not specified in this repo, because money decisions are his alone — a hardware trigger, and a kill criterion written *before* the work starts, because the red-team case against this project is strong: Linux's ecosystem gravity, driver reality, one solo operator, AI's limits on novel systems code, an unfalsifiable "better at everything" goal, and no path to users. The project survives that critique only if it stays a capped research bet with a scoreboard — the moment it becomes an open-ended rewrite, the red team wins by default.
 
 ## Roadmap

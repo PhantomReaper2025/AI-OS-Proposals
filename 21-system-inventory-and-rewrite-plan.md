@@ -1,5 +1,7 @@
 # 21 — Full System Inventory, Structure & Rewrite Plan (Grok, 2026-12-13)
 
+> **Status:** Plan — companion inventory to doc 20. Same status.
+
 *Filing note: produced by Grok as the companion to doc 20 — the complete inventory and rewrite doctrine that sits on top of the master build plan's sequencing skeleton. Filed verbatim below, formatting normalised. Friday's notes follow the document. Status unchanged: design/research only, no build approved.*
 
 ---

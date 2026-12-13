@@ -1,5 +1,7 @@
 # 01 — Core System Architecture
 
+> **Status:** Proposal — load-bearing (architecture). Conflict #6 decided as hybrid in doc 20 §1, awaiting Phantom's ratification. Speed target superseded — see the cleanup amendment at the end.
+
 This proposal defines the native world as five layers: a small Rust **framekernel**, a **forkable typed-object store** as the system's only state, **native services** built from capability-scoped components, an **agent runtime** that plans, forks, and proves work, and a **supervisor lens** through which the human watches, approves, and time-travels. Linux is neither foundation nor native interface: it runs in a hardware-isolated guest box, one application personality among others. The recommendation is to adopt the framekernel *architecture* proven by Asterinas/Ostd — single address space, all OS code in safe Rust above a small audited `unsafe` framework, monolithic speed with microkernel-style TCB discipline — while rejecting its Linux syscall ABI as our native ABI. Ours is typed object operations guarded by capabilities; the Linux ABI lives only inside the guest.
 
 ## Proposal
@@ -98,3 +100,7 @@ Every claim is a scoreboard row, measured against current Ubuntu LTS and NixOS o
 
 - **Asterinas readiness was overstated.** Its own book: no KVM support yet, so virtualisation on Asterinas runs under QEMU/TCG software emulation. The performance figures quoted in this proposal come from single-CPU benchmark configurations. Two consequences: (a) the Layer 3 guest target of "≥95% of bare-metal Linux CPU performance" is **suspended** — it is unreachable on an Asterinas-derived core until a KVM-class hypervisor exists, and any guest-performance claim must be re-measured on the actual core; (b) all Asterinas-derived speed expectations in this document are hypotheses to re-measure multi-core, not inherited results.
 - **Isolation tiering is an open decision (README conflict #6).** This proposal's framekernel buys speed with *language-enforced* isolation inside one address space. Proposals 04, 07 and 10 buy containment with *hardware* isolation. Both benefit claims cannot be held at full strength at once. Until Phantom decides the tiering (which services, if any, earn kernel residency, and what crash-containment that forfeits), read this document's speed claims and 07's containment claims as alternatives under negotiation, not as a combined promise.
+
+## Amendment 2026-12-13 — cleanup: the ≥3× agent-task target is superseded
+
+The "Agent task time" target in this document (≥3× faster wall-clock than the same agents on the Linux guest) does not survive doc 13's Amdahl reconciliation: with 60–90% of task time spent waiting on the model (doc 11), kernel and interface speed can move total wall-clock by at most ~1.1–1.7×. The live metrics for agent-task performance are doc 12's amended criterion — pass rate and usage per pass, 1 vs 4 attempts, same model — as pre-registered in doc 20 §2. Read the ≥3× figure as a first-draft claim, not a target.

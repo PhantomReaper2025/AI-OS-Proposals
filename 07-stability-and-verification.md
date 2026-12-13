@@ -1,5 +1,7 @@
 # 07 — Stability & Verification: Earning "Stabler," Not Claiming It
 
+> **Status:** Proposal — verification, scope reduced by amendment to fit the roadmap.
+
 Linux's stability record is real: well-run servers post uptimes in years, and NixOS already offers generation rollback most distros can't match. So this OS earns the word "stabler" only through architecture that shrinks what a failure can touch, a main timeline containing nothing but states that demonstrably booted and passed their gates, and published measurements against defined baselines. This proposal specifies the mechanisms — isolation with restart-from-proven-state, the proven-state line, targeted formal verification, continuous fuzzing and chaos testing, deterministic replay, self-health telemetry, and updates that cannot brick the machine by construction — plus the metrics that prove it or kill it.
 
 ## Proposal

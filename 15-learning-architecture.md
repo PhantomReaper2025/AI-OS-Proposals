@@ -1,5 +1,7 @@
 # 15 — The Learning Architecture: How the Built-In AI Learns Its Job
 
+> **Status:** Proposal — load-bearing (learning architecture).
+
 Every other proposal in this set describes a system that is the same on day 90 as on day 1 — faster, perhaps, but not *better at its job*. Doc 00 makes a stronger promise: the built-in AI learns the machine it lives on, and "best at its job" is a measured trajectory, not a launch claim. Until now no proposal owned that promise. This one does. Its central discipline: learning here is **memory engineering, not model training**. The foundation model's weights never change on this machine. What changes is a body of typed, versioned, inspectable objects in the doc-02 graph — facts, workflows, skills, performance knowledge — that the AI consults and the user can read, correct, roll back, and delete. Learning that cannot be shown to the user is not learning; it is drift with good marketing.
 
 ## Proposal

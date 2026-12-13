@@ -1,5 +1,7 @@
 # 08 — The Human Supervisor Experience & Comfort
 
+> **Status:** Superseded in part — the supervisor loop survives as the oversight workspace inside doc 16; the desktop itself is doc 16.
+
 The supervisor interface is not a desktop, terminal, or chat window: it is a phone-first control surface over a branching, agent-run system, built around one loop — the human states intent, watches agent forks compete, reads a plain-language verdict from an independent judge, and approves, rejects, or undoes with one thumb movement. Comfort is measurable on both sides of the glass: for the human, never being spammed, never being fooled, never needing two hands or a laptop, and knowing system health at a glance; for the agents, predictable APIs, stable semantics, and errors that explain themselves. One rule governs everything: the human supervises *decisions*, not *operations* — the moment the interface asks the human to perform an operation, the design has failed.
 
 ## Proposal

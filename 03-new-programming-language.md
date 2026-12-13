@@ -1,5 +1,7 @@
 # 03 — A New AI-Native Programming Language: Should We Build One, and What Would It Be?
 
+> **Status:** Gated — parked by its own gate until after the Phase 3 decision. Do not build from this yet.
+
 Yes — but not first, and not as a vanity project. This proposal designs a new language, provisionally **Lattice**, whose reason to exist is that its primary author is an AI agent and its primary reader-who-must-trust-it is a human supervisor: every program totally machine-checkable, every error teaching the agent how to fix itself, every permission visible in the type of the code that uses it, and every version of code and data forking, diffing, and rolling back together as one object in the OS's typed state graph. Rust is the correct language to build the OS in on day one — safe, fast, and models already write it well — but Rust was designed for human teams in 2010, and its friction points for agents (opaque macros, lifetime puzzles with prose errors, permissions enforced socially rather than in types, diffs as line noise) are exactly what an AI-native OS cannot afford at scale. Lattice is therefore specified now, prototyped in parallel, and adopted component-by-component only when it beats Rust on a frozen, measured task set — the same replacement rule the wider plan applies to every component.
 
 ## Proposal

@@ -1,5 +1,7 @@
 # 05 — The Self-Building Loop: How the OS Improves Itself Safely
 
+> **Status:** Proposal — load-bearing (build loop). As amended: two resolution modes; merge-queue mechanics specified in doc 20 §3.
+
 ## Summary
 
 The self-building loop is the operating system's core process, not a development tool bolted onto it: a human expresses intent, a coordinator decomposes it into a task graph, workers each attempt the work on their own fork of the entire system state, and an external judge — tests, benchmarks, and permission rules living physically outside anything the agents can edit — scores every fork; then a reviewer model reads the winner, the human supervisor approves it, the winner becomes mainline, and losers are archived on the timeline, inspectable forever. Its defining properties: no agent grades its own work, no change reaches mainline without passing gates the changer cannot touch, every change carries a measured cost, and the builder itself (today jcode, tomorrow a native successor) is upgraded through the same loop it runs — never by modifying itself directly.

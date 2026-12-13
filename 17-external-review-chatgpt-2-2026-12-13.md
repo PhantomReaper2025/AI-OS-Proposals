@@ -1,5 +1,7 @@
 # 17 — External Review: ChatGPT, Second Pass (2026-12-13) + Reconciliation
 
+> **Status:** Review record — written against a stale snapshot (it missed docs 14–16); its contributions are reconciled inside it. Not a build input.
+
 ChatGPT's third assessment of this repo (its second full pass), relayed by Phantom on 2026-12-13. Filed verbatim below (chat-UI source-chip artifacts removed; money mentions redacted per Phantom's standing instruction for this repo — money is his, not the repo's), followed by Friday's reconciliation. The reconciliation matters more than usual here: **this review was written against a stale snapshot of the repo**, and two of its five points were already closed before it arrived.
 
 ---

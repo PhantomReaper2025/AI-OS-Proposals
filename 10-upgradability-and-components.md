@@ -1,5 +1,7 @@
 # 10 — Upgradability & Component Architecture
 
+> **Status:** Proposal — load-bearing (components & upgrades).
+
 **Summary.** Every part of this OS above the kernel — and, by a special path, the kernel itself — is an independently versioned component with a typed interface, no private persistent state, and a content-addressed identity, so upgrading any part is a small, reversible pointer swap, not a system-wide event. Replacements are rehearsed on a fork before anything live changes, and the swap works because state lives in the object graph, not the component — making live upgrade, instant downgrade, and old/new coexistence normal. Targets: **0% of non-kernel upgrades require a reboot, median live cutover under 5 seconds, any downgrade under 1 second** — numbers no mainstream Linux can post.
 
 ## Proposal

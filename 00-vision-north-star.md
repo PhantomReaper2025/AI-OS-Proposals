@@ -1,5 +1,7 @@
 # 00 — The Vision: North Star (Phantom, corrected 2026-12-13)
 
+> **Status:** Canonical — the north star. Wins every conflict in this repo.
+
 This document is the corrected north star for everything in this repo. It was written after the 12 proposals and the first external review, when Phantom clarified what he actually wants built. **Where any proposal conflicts with this document, this document wins.** The proposals are design material in service of this vision, not the vision itself.
 
 ## What this OS is

@@ -1,5 +1,7 @@
 # 18 — The Native Application Framework: One App, Two Interfaces
 
+> **Status:** Proposal — load-bearing (native application framework).
+
 Doc 16 defined a native app in one sentence: one program with two interfaces to the same internal state — a spatial human interface and a typed semantic interface — "not a GUI plus an automation API glued on later." This document makes that sentence real, because it is the load-bearing claim of the whole OS. If the dual interface is a genuine single thing, the AI's native use (doc 00) is fast, handover is free, and doc 16's desktop works as designed. If it quietly becomes two implementations kept in sync by good intentions, we have rebuilt the screenshot-and-guess world inside our own platform and added a sync bug farm to it. The thesis: **a native app has exactly one state and one catalogue of actions; the GUI and the semantic interface are two projections of that catalogue, generated from the same declarations, so parity between what the human can do and what the AI can do is a property the compiler checks, not a discipline the developer maintains.** The framework exists to make the honest architecture the easy architecture — a developer who does the lazy thing should end up with a dual-interface app, and a developer who wants a pixel-only app should have to fight the tooling to get one.
 
 ## Proposal

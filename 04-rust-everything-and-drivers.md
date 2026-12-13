@@ -1,5 +1,7 @@
 # 04 — Rust Everything & Drivers: The Full-Rust Strategy, Stress-Tested
 
+> **Status:** Proposal — load-bearing (driver doctrine).
+
 "Everything in Rust" is the right instinct and the wrong literal plan. Rust is the best language for new code in an agent-primary OS — the compiler acts as a second judge, catching whole classes of agent mistakes before tests run, and memory safety deletes the bug category behind most serious OS vulnerabilities — but a literal 100%-Rust system is neither achievable nor desirable: there is no Rust firmware to write, no Rust GPU stack matching Linux's, and no benefit in reimplementing a mature component merely to change its language. This proposal stress-tests the slogan layer by layer, confronts the driver problem — Linux's largest structural advantage over any newcomer — and lands on a disciplined version: **Rust-only for everything we write, a prioritised rewrite queue for everything privileged or exposed, and Linux's driver ecosystem rented — never re-fought — through virtio and the guest box, until a native replacement earns its place component by component.**
 
 ## Proposal

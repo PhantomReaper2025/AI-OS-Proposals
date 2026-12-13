@@ -1,5 +1,7 @@
 # 11 — Scheduling & Resource Management for an Agent OS
 
+> **Status:** Proposal — load-bearing (scheduling & the Model Service).
+
 Every existing scheduler assumes runnable threads want the CPU. In an agent OS the dominant state is neither running nor disk-blocked — it is *waiting on a model*: a typical swarm task's wall-clock is roughly 60–90% waiting on LLM responses, 5–20% on builds and tests, under 10% executing code. Linux charges for that waiting anyway — a waiting agent is a full process with megabytes resident, woken to discover it has nothing to do. Across dozens of forks each running a swarm, process-per-agent scheduling collapses — not on CPU, but on memory, wake storms, and unaccounted spend, because the priciest resource an agent consumes (API tokens) is invisible to a conventional kernel. This proposal makes waiting a first-class, near-free state, makes the fork the unit of accounting, and pulls model calls, build caching, and cost budgets into the OS.
 
 ## Proposal

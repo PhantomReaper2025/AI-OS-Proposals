@@ -1,5 +1,7 @@
 # 13 — External Review (Claude, 2026-12-13) and Friday's Reconciliation
 
+> **Status:** Review record — the evidence trail for the amendments. Not a build input.
+
 *Redaction note (2026-12-13): money figures and money-constraint mentions in the quoted review below were redacted at Phantom's instruction — money decisions are his alone and are not recorded in this repo. No technical claim was changed.*
 
 An outside reviewer (Claude, reviewing cold from this repo) read all 13 files and returned the review below. Friday then checked the review's factual claims against primary sources before accepting any of it. Verdicts and the fixes applied to the documents follow the review. The review text is reproduced verbatim as received.

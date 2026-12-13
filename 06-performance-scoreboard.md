@@ -1,5 +1,7 @@
 # 06 — The Performance Scoreboard: How "Faster Than Others" Becomes a Claim We Can Prove
 
+> **Status:** Proposal — the scoreboard. Fork baseline and task-completion row amended (see the amendments at the end); frozen numbers live in doc 20 §2.
+
 "Freaking fast, faster than others" is the core demand for this OS — and the easiest claim in the project to fake, with cherry-picked benchmarks, untuned baselines, or numbers measured once on a good day. This proposal defines the scoreboard before any code exists: a fixed table of metrics, named Linux baselines (Ubuntu Server, NixOS, Arch Linux), a target for each row, the mechanism meant to produce the win, and the rules that keep us honest. Two principles govern everything below. First, we compete on the metrics that define an agent-native system — booting to a working agent, forking a whole system, rolling back, finding things, completing agent tasks — not on Linux's home turf of raw application throughput, where we will lose at first and say so. Second, every target is a hypothesis, not a promise: where a win rests on a mechanism not yet built, it is labelled speculative, and a row is only "won" when the published harness, run by anyone on the reference hardware, reproduces it.
 
 ## The scoreboard
@@ -77,3 +79,7 @@ The fork-a-system row above benchmarks against the wrong baseline: VM clones (mi
 - The baseline for every fork/rollback row is the **best available Linux mechanism** (BranchFS-class branching, CRIU-class restore, btrfs/ZFS snapshots — whichever is fastest for that operation), measured on the same hardware, not distro defaults.
 - **Fork speed alone is not the moat and is no longer claimed as one.** The claim that survives is narrower and harder: no Linux mechanism today forks *the whole typed system* — code, configuration, services, memory and effect-boundaries — as one coherent, judged, rollbackable unit. Scoreboard rows must measure that whole-system operation against the best *composition* of Linux mechanisms attempting the same thing.
 - Where the composed Linux baseline matches the target, the row is lost and published as lost, per this document's own rules.
+
+## Amendment 2026-12-13 — cleanup: the ≥2× task-completion row is superseded
+
+Same Amdahl correction as doc 01's cleanup amendment: the "Agent task-completion time" row's ≥2× median wall-clock target is not achievable by system speed alone when 60–90% of the time is model wait (doc 11). The row's live form is pass rate + usage per pass at a fixed model, per doc 12's amended criterion 3 and doc 20 §2's pre-registration (≥1.25× pass rate at ≤1.4× usage per pass). The IPC row's ≥2× is a different claim (local, no model in the loop) and stands as written.

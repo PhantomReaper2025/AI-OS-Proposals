@@ -1,5 +1,7 @@
 # 02 — Forkable State & Storage: The Typed Object Graph
 
+> **Status:** Proposal — load-bearing (state). As amended 2026-12-13: three state domains.
+
 ## Summary
 
 Replace the filesystem with a single content-addressed, typed object graph in which every piece of system state — code, configuration, data, agent memory, service definitions — is an immutable, versioned object identified by its hash, and every change creates a new version linked to its parent. A running system is a named pointer (a *head*) to one root object; forking the whole OS is creating a new head, which costs a pointer write, not a copy. Branches diverge through copy-on-write at object granularity, are resolved winner-takes-all by an external judge (losers stay on the timeline and can be mined for individual changes), and are reclaimed by garbage collection rooted at live heads and pinned objects. A semantic index over the graph lets agents find any object by meaning, type, provenance, or dependency in one query instead of walking trees and grepping text. This layer makes the headline claims physically possible: parallel forks with zero interference, instant undo, a complete auditable timeline, and search faster than any Linux — the question Linux answers with a filesystem walk, this system answers with an index lookup.

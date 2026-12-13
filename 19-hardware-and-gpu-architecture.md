@@ -1,5 +1,7 @@
 # 19 — Hardware & GPU Architecture: One Machine, Chosen Deliberately
 
+> **Status:** Proposal — load-bearing (hardware & GPU). Read with doc 21's note 3 for the GPU boundary.
+
 Every other proposal in this set quietly assumes a machine underneath: doc 16 promises keypress-to-pixel latency at or under Hyprland's median, doc 11 schedules local inference as COMPUTE on a GPU it never describes, doc 04 defers the GPU "last and possibly never fully native" while the desktop and the AI both need it from the first boot. This proposal removes the assumption. Its thesis: **hardware breadth is where new operating systems go to die (doc 04), so this OS supports exactly one reference machine at first — chosen deliberately, frozen in the repo as part of the specification — and treats the GPU as a three-way contention problem with one absolute rule: the human's frames win.** Everything else — inference throughput, guest workloads, thermal behaviour — is scheduled in the space that rule leaves behind. This document also answers three open questions left by earlier proposals: doc 04's "is there a designated first native target?", doc 01's "does the first device set include the GPU?", and doc 11's "where does local inference sit when the GPU also drives the display?" The answers are: yes, one; yes, because it must; and in its own class, below the display, with the display holding absolute preemption rights.
 
 ## Proposal
