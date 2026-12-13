@@ -73,7 +73,7 @@ Order is fixed by standardisation, not ambition:
 **GPU**
 
 - Native: only the minimal path required for the compositor (G0) on the reference AMD APU.
-- Arbitration is absolute: G0 (display) holds a guaranteed slice every refresh interval and can preempt G1 (local inference) at frame/token boundaries. G2 (guest / bulk) gets the remainder.
+- Arbitration is absolute: G0 (display) holds a constructed guarantee — static queues plus inference chunked at ≤2 ms, per MP-07; there is no true hardware-reserved slice — and can preempt G1 (local inference) at frame/token boundaries. G2 (guest / bulk) gets the remainder.
 - Memory-bandwidth budgeting is part of the arbiter (unified memory).
 - Serious GPU compute and any discrete-GPU work stays in the guest via passthrough (or virtio-gpu). Native full GPU stack is deferred indefinitely.
 

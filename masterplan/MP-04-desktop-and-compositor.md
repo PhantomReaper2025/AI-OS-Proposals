@@ -31,7 +31,7 @@ The refresh term is arithmetic: frame interval is 1,000/Hz — 16.67 ms at 60 Hz
 
 ### Decision
 
-**The scoreboard reference is 144 Hz** (doc 19's panel); every latency row is published *per rate* — 144, 120, and 60 Hz as separate rows with separate targets. At 60 Hz the honest promise is relative: "within one frame of Hyprland on the same 60 Hz panel" — never an absolute figure borrowed from the 144 Hz row. VRR is on by default (measured benefit). Direct scanout for fullscreen is mandatory; XWayland's +3.13 ms is charged to guest/X11 rows, never hidden in native rows.
+**The frozen target's panel is 240 Hz (MP-07 §2); the scoreboard reference row is 144 Hz**, and every latency row is published *per rate* — 240, 144, 120, and 60 Hz as separate rows with separate targets. At 60 Hz the honest promise is relative: "within one frame of Hyprland on the same 60 Hz panel" — never an absolute figure borrowed from the 144 Hz row. VRR is on by default (measured benefit). Direct scanout for fullscreen is mandatory; XWayland's +3.13 ms is charged to guest/X11 rows, never hidden in native rows.
 
 **Confidence: High** on the arithmetic; **Medium** on doc 16's baseline until Phase 0 measures it on the reference machine.
 **Falsifier:** reference-hardware LDAT measurement showing 60 Hz typing echo within 2 ms of the 144 Hz median would collapse the rows — physics says it will not happen.

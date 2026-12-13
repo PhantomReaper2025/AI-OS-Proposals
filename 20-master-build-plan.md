@@ -22,11 +22,13 @@ Decision: Four distinct, named operations with separate targets.
 
 - Store-level fork (new head pointer only): <1 ms.
 - Full system fork (store root + live memory CoW + service freeze): <10 ms (Phase 2+).
-- Public scoreboard "fork-a-system": <100 ms to usable agent inside branch (Phase 1 baseline uses best Linux composition).
+- Public scoreboard "fork-a-system": <100 ms to create the branch; <1 s to a usable agent inside it (endpoints corrected 2026-12-13 to doc 06's wording; Phase 1 baseline uses best Linux composition).
 - Phase 1 spike acceptance: <10 s on stock Linux.
 
 Reasoning: One name for four different operations produced false comparisons. Measurement in Phase 0 will freeze the exact definitions.
 Falsifier: If the <10 ms full-system fork is never achieved on the chosen substrate after two genuine attempts in Phase 2, the claim is dropped and the scoreboard row is rewritten to the best achievable number.
+
+**Rollback tiers (added 2026-12-13, consistency audit — resolving the doc 01 vs docs 02/06 split).** Rollback gets the same treatment as fork: *rollback-repoint* (the head pointer moves to a prior root; the rejection takes effect) — target **<1 s**, which is doc 01's figure scoped to the pointer operation; *rollback-to-running* (prior root booted, changed services restarted, state verified) — target **<5 s**, which is docs 02/06's figure. Doc 01's original row attached <1 s to the full to-running operation; that reading is corrected by this tiering.
 
 **Conflict 2 — WASM components vs native speed**
 Decision: Hybrid. WASM (or equivalent sandbox) is the default component tier. Trusted-core services (object store, capability manager, scheduler, network/storage critical path) may be promoted to native/kernel-resident only after they beat the WASM version by a pre-registered margin on the scoreboard and pass the isolation review.

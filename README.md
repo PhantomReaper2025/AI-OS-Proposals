@@ -26,7 +26,7 @@ Produced 2026-12-13 by a 12-agent proposal swarm, from the design talk that prec
 4. **Linux is a guest, not the foundation.** Legacy apps run in an isolated compatibility box.
 5. **"Better" is a scoreboard.** Boot, fork, rollback, find, task-completion, usage — measured against tuned Ubuntu / NixOS / Arch on the same hardware, losses published.
 
-Friday's proposed default, used by most proposals but **not yet confirmed by Phantom**: branch resolution is *winner-takes-all* — an external judge scores each fork, the winner becomes mainline, losers stay archived on the timeline and can be mined later by deliberate cherry-pick. No automatic merging of system states.
+Branch resolution, as decided in doc 20 §1 (working position, awaiting Phantom's ratification): *race mode* — competing attempts at the same task, winner-takes-all, the winner's change-list applied to current mainline by the judge; *merge-queue mode* — complementary pieces integrated one at a time, re-tested, promoted atomically. Losers stay archived on the timeline and can be mined later by deliberate cherry-pick. No automatic merging of system states.
 
 ## The proposals
 
@@ -40,11 +40,12 @@ Friday's proposed default, used by most proposals but **not yet confirmed by Pha
 | 05 | [The self-building loop](05-self-building-loop.md) | Intent → coordinator task graph → fork-per-worker swarm → host-side judge → reviewer model → human approval, with hard resource stops and structural anti-gaming rules. |
 | 06 | [Performance scoreboard](06-performance-scoreboard.md) | A 10-row benchmark table vs tuned Linux baselines, every row labelled Plausible or Speculative — plus the honest losses (guest apps, GPU) published up front. |
 | 07 | [Stability & verification](07-stability-and-verification.md) | "Stabler" is earned mechanically: isolated components restart from proven checkpoints, the main timeline contains only gate-passed states, formal verification is spent on exactly three small targets. |
-| 08 | [Human supervisor UX](08-human-supervisor-ux.md) | Phone-first loop — ask, watch forks, read the judge's plain-language verdict, approve or undo — with push notifications rationed to decisions, money and breakage. |
+| 08 | [Human supervisor UX](08-human-supervisor-ux.md) | Phone-first loop — ask, watch forks, read the judge's plain-language verdict, approve or undo — with push notifications rationed to decisions, money and breakage. Oversight mode only; the desktop is doc 16. |
 | 09 | [Security & capabilities](09-security-and-capabilities.md) | No root, no ambient authority: task-scoped, time-boxed, attenuation-only capabilities; vault-brokered secrets; prompt injection treated as an OS-level threat that cannot mint privilege. |
 | 10 | [Upgradability & components](10-upgradability-and-components.md) | Every service is a stateless, typed-interface component (WASM by default, native Rust for the trusted core) — live upgrade is a pointer flip, downgrade is the same flip backwards. |
 | 11 | [Scheduling & resources](11-scheduling-and-resources.md) | Waiting is the normal state: model-waiting tasks park at ≤64 KB, the *fork* is the unit of budgets, and an OS-level Model Service owns all provider calls, rate limits and usage. |
 | 12 | [Roadmap & red team](12-roadmap-and-red-team.md) | 9–15 months part-time *if* it goes the distance — and the strongest honest case that it fails. Verdict: worth it only as a capped research bet with kill criteria written in advance. |
+| 13 | [External review: Claude](13-external-review-claude-2026-12-13.md) | Review record — the first outside review; its fixes became the amendments in docs 01, 02, 05, 06, 07, 12. Not a build input. |
 | 14 | [External review: ChatGPT](14-external-review-chatgpt-2026-12-13.md) | Second outside review, post-vision-correction: mostly convergence with doc 13, one genuine find — self-learning was central to doc 00 and owned by no proposal. |
 | 15 | [The Learning Architecture](15-learning-architecture.md) | Learning as memory engineering, not training: four typed stores as versioned doc-02 objects, promoted only through judged fork trials, capability-free per doc 09, forgettable by design. |
 | 16 | [The Human Desktop](16-human-desktop.md) | A real desktop held to Fedora's polish and Hyprland's feel: one shared state with two projections (human spatial, AI semantic), takeover as a physical law, doc 08's oversight as a workspace inside it. |
@@ -58,7 +59,7 @@ Friday's proposed default, used by most proposals but **not yet confirmed by Pha
 
 - Rust-first for native code; a new language, if any, earns its place later (03 + 04).
 - The judge — tests, benchmarks, permissions, scoreboard — lives outside anything the agents can edit (05 + 07 + 09).
-- Forking + winner-takes-all + archived losers; nobody proposes automatic state merging (02 + 05, used by 01, 07, 08, 12).
+- Forking + judged promotion (race mode winner-takes-all; merge queue for complementary pieces) + archived losers; nobody proposes automatic state merging (02 + 05 as amended, used by 01, 07, 08, 12).
 - Linux's ecosystem is rented (guest, drivers, apps), never rebuilt and never foundational (01 + 04).
 - Claims discipline: the OS may only call itself faster/stabler about metrics it has measured and won (06 + 07).
 
@@ -73,7 +74,7 @@ Friday's proposed default, used by most proposals but **not yet confirmed by Pha
 
 ## Reading order
 
-Start with **06** (what "better" means), then **01** and **02** (the machine), **05** (how it builds itself), **08** (what Phantom actually touches), and **12** last (the roadmap, the kill criteria, and why it might fail). The rest are deep dives per layer.
+Start with **00** (the vision), then **06** (what "better" means), **01** and **02** (the machine), **05** (how it builds itself), **16** (what Phantom actually touches — the desktop; 08 is its oversight workspace), **20** and the masterplan series (how it gets built), and **12** last (the roadmap, the kill criteria, and why it might fail). The rest are deep dives per layer.
 
 ## Provenance
 

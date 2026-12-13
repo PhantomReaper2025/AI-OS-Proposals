@@ -70,8 +70,8 @@ Building on the Linux kernel itself was rejected without prototyping: it makes L
 Every claim is a scoreboard row, measured against current Ubuntu LTS and NixOS on identical hardware, published per release. The architecture is falsified if it loses rows it claims:
 
 - **Fork cost:** full system fork (store root + live memory CoW) <10 ms, vs. the Linux composite (VM snapshot + overlay + git) measured in seconds. Target: **≥100× faster**.
-- **Agent task time:** a fixed 20-task agent benchmark (code change, config change, data transform, recovery from induced failure): wall-clock and usage per judge-passed task. Target: **≥3× faster** than the same agents on the Linux guest, driven by function-call service access, store-query retrieval, and fork-per-attempt parallelism.
-- **Rollback:** "reject this state" to running the prior root: target **<1 s**, vs. minutes for a distro restore.
+- **Agent task time:** a fixed 20-task agent benchmark (code change, config change, data transform, recovery from induced failure): wall-clock and usage per judge-passed task. Target: **≥3× faster** *(superseded — see the cleanup amendment at the end of this document; the live criterion is pass rate + usage per pass, doc 20 §2)* than the same agents on the Linux guest, driven by function-call service access, store-query retrieval, and fork-per-attempt parallelism.
+- **Rollback:** "reject this state" to running the prior root: target **<1 s for the repoint, <5 s to running** (tiers defined in doc 20 §1), vs. minutes for a distro restore.
 - **Native call overhead:** store read/write and service-call latency vs. Linux syscall + filesystem equivalents (LMbench-style): target **parity or better**, replicating Asterinas's 1.08 LMbench methodology.
 - **Footprint:** idle RAM/storage of the native system (guest off) vs. a minimal server distro: target **≤50%**.
 - **Stability:** panics and store corruptions per 1,000 agent-task hours under fuzz/fault injection: target **zero store corruptions** (content addressing makes corruption detectable by construction), panic rate published, not asserted.

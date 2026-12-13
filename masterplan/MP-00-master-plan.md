@@ -64,7 +64,7 @@ Format: **question → decision** (confidence) — evidence home. Every entry's 
 - **G1 wrappers → three authorship lanes** (platform, vendor, community) with **platform-measured** confidence labels — a wrapper never grades itself (medium).
 - **Action catalogue → public envelope now** (the LSP move), **domain vocabularies platform-private** until shipped plus one external implementer (medium).
 - **Framework facts:** WIT/Component Model is the interface layer (WASI 0.2/0.3 stable in practice); accessibility trees are confirmed too incomplete to be the semantic interface (doc 18's rejection holds); Apple App Intents and Android AppFunctions are the shipped precedents the catalogue design copies; all catalogue code is generated from schema, never hand-written (high).
-- **App inventory (18 classes, full reasoning in MP-05):** G2 build order **Files → Settings → Editor → Runner (terminal's native successor) → Password Manager → Notes → Calendar/Tasks → Mail**. G1-first: media (MPRIS), mail (IMAP/JMAP), image/PDF viewers. **Browser stays G0/G1** (the web is the web). **DAW, video editing, full IDEs stay G0** with file-level G1 only. Office and messaging: G1 via their file/protocol surfaces; photo management G1→G2 candidate after the first learning-curve measurement (medium).
+- **App inventory (18 classes, full reasoning in MP-05):** G2 build order **Files → Settings → Editor → Runner (terminal's native successor) → Password Manager → Notes → Calendar/Tasks → Mail**. G1-first: media (MPRIS), mail (IMAP/JMAP), image/PDF viewers. **Browser stays G0/G1** (the web is the web). **DAW, video editing, full IDEs stay G0** with file-level G1 only. Office and messaging: G1 via their file/protocol surfaces; photo management G1→G2 candidate after the image viewer G1 proves demand (medium; trigger per MP-05).
 
 ### Learning architecture (MP-06)
 
@@ -117,10 +117,15 @@ Format: **question → decision** (confidence) — evidence home. Every entry's 
 
 Research surfaced four places where the evidence refines — never contradicts — the repo. They are recorded here so none of them slips in silently:
 
-1. **Doc 20's hybrid, default flipped (MP-01).** Doc 20 made kernel residency the framekernel's home and isolation the alternative; the evidence says isolation-by-default with residency as the earned exception. This is the single largest ratification Phantom is asked for (§5.1).
+1. **Doc 20's hybrid, default flipped (MP-01).** Doc 20 admitted a named set of first-party services to kernel residency up front, with isolation the default for everything else; the evidence says residency itself should be earned per service — CoreFrame is the only resident by default, every other service starts isolated and is promoted only on measured benefit plus Phantom's approval. This is the single largest ratification Phantom is asked for (§5.1).
 2. **Doc 11 narrowed (MP-09).** "A paid-for response is never killed mid-stream" becomes "…never killed for budget exhaustion on a *live* fork" — a *killed* fork's in-flight calls are cancelled at the barrier. The original wording would have forced the loop to fund dead work.
 3. **Doc 19's target class, specified (MP-07).** "Ryzen AI / 8000-class" becomes the Strix Halo class with a named panel contract. Within doc 19's one-target doctrine; the freeze itself is Phantom's gate.
 4. **Doc 20's Phase 0 list, made canonical (MP-10).** The 13-measurement enumeration replaces doc 20's prose markers.
+5. **Phase 3 spike scope hardened (MP-01 Q6).** Beyond doc 20 §5's boot + fork numbers, a kernel candidate that cannot do hardware-virtualised guest execution fails the spike regardless of fork numbers.
+6. **Merge-queue mechanics made explicit (MP-03 §6, following doc 20 §3).** Integration lands on a queue-local integrated root with atomic promotion; this supersedes the literal "integrated onto mainline" phrasing of doc 05's amendment. Every safety property of the amendment (one at a time, re-judged per integration) is preserved.
+7. **G2 build order re-sequenced (MP-05).** Files → Settings → Editor → Runner → Password Manager → Notes → Calendar/Tasks → Mail supersedes doc 21's priority-list order. Tiers are unchanged; the order changes because the mail wrapper validates the catalogue first and the password manager's capability fit earns its early slot.
+8. **First native device set corrected (MP-07 §11).** Storage + network + console + GPU — correcting doc 20 §1's condensed "GPU deferred," following doc 19's own answer (the compositor needs the GPU from the start).
+9. **Learning sequencing pulled forward (MP-00 §3).** The full promotion pipeline runs in shadow mode from Phase 2 (its stores begin in Phase 1), earlier than docs 20/21's Phase 4 placement. Shadow mode means no learned behaviour goes live before Phase 4's gates; the pipeline is exercised, not trusted, from Phase 2.
 
 ## 3. Build sequence and gates
 

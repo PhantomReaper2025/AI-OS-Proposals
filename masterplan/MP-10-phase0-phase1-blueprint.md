@@ -32,7 +32,7 @@ Doc 20 §2 has no literal `[MEASURE IN PHASE 0]` strings; the markers are its �
 | 12 | Judge overhead *(unmeasured dependency)* | One judge cycle (clone boot + tests + verdict, §5) on an unchanged state. 10 runs. If judging costs more than the short tasks it grades, the design is the bottleneck; know it now. |
 | 13 | Early-exit saving *(unmeasured dependency for §6)* | From row 6 runs at no extra cost: distribution of time-to-first-verifiable-pass per task (fraction f of a run elapsed when a pass becomes detectable), by instrumenting the harness. |
 
-**Done gate (docs 12/20):** rows 1–9 published, row 10 defined, rows 11–13 reported, tasks + goldens (§5.4) recorded, ratio (§6) written, reference hardware named (doc 19 class: AMD APU / unified memory, ~8 cores / 32 GB / NVMe, one frozen instance). Any of rows 1–9 unmeasurable = Phase 0 kill criterion met. **Confidence: H** on method, **L** on numbers until taken.
+**Done gate (docs 12/20):** rows 1–9 published, row 10 defined, rows 11–13 reported, tasks + goldens (§5.4) recorded, the doc-06 20-task set specified and frozen alongside them, ratio (§6) written, reference hardware named (the frozen class in MP-07 §2: Strix Halo / unified memory, one frozen instance). Any of rows 1–9 unmeasurable = Phase 0 kill criterion met. **Confidence: H** on method, **L** on numbers until taken.
 
 ---
 
