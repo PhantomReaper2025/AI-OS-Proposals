@@ -47,6 +47,7 @@ Friday's proposed default, used by most proposals but **not yet confirmed by Pha
 | 17 | [External review: ChatGPT, second pass](17-external-review-chatgpt-2-2026-12-13.md) | Third outside review — written against a stale snapshot (it read docs 00–13, missing 14–16), but with real contributions: a hybrid position on conflict #6, state domains as a formal invariant, merge-queue mechanics. |
 | 18 | [The Native Application Framework](18-native-application-framework.md) | One app, two interfaces: a single state schema + typed action catalogue in the doc-02 graph, with the GUI and the AI's semantic interface generated as two projections — parity compiler-checked, dual-edit conflicts as objects the AI never wins by speed. |
 | 19 | [Hardware & GPU Architecture](19-hardware-and-gpu-architecture.md) | One frozen reference target (AMD APU / unified memory; breadth is a non-goal); the GPU's three jobs under strict arbitration — display frames preempt everything, inference yields at token boundaries, the guest gets virtio-gpu only. |
+| 20 | [Master Build Plan](20-master-build-plan.md) | Grok's complete build plan, written at Phantom's request after reading docs 00–19: every conflict decided (hybrid on #6), Phase 0–4 fully specified, gates tickable, kill criteria intact. A plan, not an approval — Phase 0 still needs Phantom's go and the host gate stands. |
 
 ## Where the proposals agree
 
